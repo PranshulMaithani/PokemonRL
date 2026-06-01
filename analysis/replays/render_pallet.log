@@ -1,0 +1,77 @@
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+Loaded checkpoints/exp007_curriculum_best.pt | deterministic=False
+
+Parallel scan: 32 envs, target = reach map 2, up to 30000 steps...
+  scan step      0 | live max tiles     1 | envs ON map 2 now: 0
+  scan step    500 | live max tiles     3 | envs ON map 2 now: 0
+  scan step   1000 | live max tiles     3 | envs ON map 2 now: 0
+  scan step   1500 | live max tiles     4 | envs ON map 2 now: 0
+  scan step   2000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step   2500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step   3000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step   3500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step   4000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step   4500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step   5000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step   5500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step   6000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step   6500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step   7000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step   7500 | live max tiles     6 | envs ON map 2 now: 0
+  scan step   8000 | live max tiles     6 | envs ON map 2 now: 0
+  scan step   8500 | live max tiles     6 | envs ON map 2 now: 0
+  scan step   9000 | live max tiles     6 | envs ON map 2 now: 0
+  scan step   9500 | live max tiles     6 | envs ON map 2 now: 0
+  scan step  10000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  10500 | live max tiles     2 | envs ON map 2 now: 0
+  scan step  11000 | live max tiles     4 | envs ON map 2 now: 0
+  scan step  11500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  12000 | live max tiles     6 | envs ON map 2 now: 0
+  scan step  12500 | live max tiles     6 | envs ON map 2 now: 0
+  scan step  13000 | live max tiles     6 | envs ON map 2 now: 0
+  scan step  13500 | live max tiles     6 | envs ON map 2 now: 0
+  scan step  14000 | live max tiles     6 | envs ON map 2 now: 0
+  scan step  14500 | live max tiles     6 | envs ON map 2 now: 0
+  scan step  15000 | live max tiles     6 | envs ON map 2 now: 0
+  scan step  15500 | live max tiles     6 | envs ON map 2 now: 0
+  scan step  16000 | live max tiles     7 | envs ON map 2 now: 0
+  scan step  16500 | live max tiles     8 | envs ON map 2 now: 0
+  scan step  17000 | live max tiles     8 | envs ON map 2 now: 0
+  scan step  17500 | live max tiles     8 | envs ON map 2 now: 0
+  scan step  18000 | live max tiles     8 | envs ON map 2 now: 0
+  scan step  18500 | live max tiles     8 | envs ON map 2 now: 0
+  scan step  19000 | live max tiles     8 | envs ON map 2 now: 0
+  scan step  19500 | live max tiles     8 | envs ON map 2 now: 0
+  scan step  20000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  20500 | live max tiles     2 | envs ON map 2 now: 0
+  scan step  21000 | live max tiles     2 | envs ON map 2 now: 0
+  scan step  21500 | live max tiles     4 | envs ON map 2 now: 0
+  scan step  22000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  22500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  23000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  23500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  24000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  24500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  25000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  25500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  26000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  26500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  27000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  27500 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  28000 | live max tiles     5 | envs ON map 2 now: 0
+  scan step  28500 | live max tiles     6 | envs ON map 2 now: 0
+  scan step  29000 | live max tiles     6 | envs ON map 2 now: 0
+  scan step  29500 | live max tiles     6 | envs ON map 2 now: 0
+  scan: target not hit; using best completed (8)
+Rendering the winning life (6117 steps, 4x)...
+
+tiles=298 badges=0 steps=6117
+maps: Map 50, Pallet Town, Route 1, Route 2, Viridian City, Viridian Forest, Viridian Mart, Viridian School
+battles in this clip (scrub the video to these times):
+    steps 209-511  ->  video   7.0s -  17.0s
+    steps 530-621  ->  video  17.7s -  20.7s
+    steps 651-771  ->  video  21.7s -  25.7s
+    steps 797-864  ->  video  26.6s -  28.8s
+    steps 905-1040  ->  video  30.2s -  34.7s
+    steps 1080-1304  ->  video  36.0s -  43.5s
+SAVED -> D:\GoodProjects\Pokemon-RL\analysis\replays\parallel_8maps_298tiles.mp4  <-- reached Viridian!

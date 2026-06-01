@@ -1,0 +1,272 @@
+UserWarning: Using SDL2 binaries from pysdl2-dll 2.32.10
+Loaded checkpoints/exp007_curriculum_best.pt | deterministic=False
+
+Parallel scan: 32 envs, target = reach map 2, up to 30000 steps...
+  scan step      0 | live max tiles     1 | envs ON map 2 now: 0
+  scan step    500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   1000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   1500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   2000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   2500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   3000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   3500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   4000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   4500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   5000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   5500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   6000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   6500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   7000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   7500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   8000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   8500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   9000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step   9500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  10000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  10500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  11000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  11500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  12000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  12500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  13000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  13500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  14000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  14500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  15000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  15500 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  16000 | live max tiles     1 | envs ON map 2 now: 0
+  scan step  16500 | live max tiles     1 | envs ON map 2 now: 0
+Traceback (most recent call last):
+  File "D:\GoodProjects\Pokemon-RL\analysis\playback.py", line 322, in <module>
+    main()
+  File "D:\GoodProjects\Pokemon-RL\analysis\playback.py", line 255, in main
+    actions = parallel_scan(env_cfg, args.parallel, policy, device,
+  File "D:\GoodProjects\Pokemon-RL\analysis\playback.py", line 109, in parallel_scan
+    obs, reward, term, trunc, infos = envs.step(a)
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\vector_env.py", line 203, in step
+    self.step_async(actions)
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 287, in step_async
+    pipe.send(("step", action))
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 280, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+BrokenPipeError: [WinError 232] The pipe is being closed
+Process Worker<AsyncVectorEnv>-5:
+Process Worker<AsyncVectorEnv>-10:
+Process Worker<AsyncVectorEnv>-14:
+Process Worker<AsyncVectorEnv>-16:
+Process Worker<AsyncVectorEnv>-18:
+Process Worker<AsyncVectorEnv>-28:
+Process Worker<AsyncVectorEnv>-23:
+Process Worker<AsyncVectorEnv>-24:
+Traceback (most recent call last):
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 312, in _recv_bytes
+    nread, err = ov.GetOverlappedResult(True)
+Traceback (most recent call last):
+BrokenPipeError: [WinError 109] The pipe has been ended
+Traceback (most recent call last):
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 312, in _recv_bytes
+    nread, err = ov.GetOverlappedResult(True)
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 312, in _recv_bytes
+    nread, err = ov.GetOverlappedResult(True)
+BrokenPipeError: [WinError 109] The pipe has been ended
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 626, in _worker_shared_memory
+    command, data = pipe.recv()
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 250, in recv
+    buf = self._recv_bytes()
+BrokenPipeError: [WinError 109] The pipe has been ended
+Traceback (most recent call last):
+
+During handling of the above exception, another exception occurred:
+
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    raise EOFError
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 312, in _recv_bytes
+    nread, err = ov.GetOverlappedResult(True)
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+BrokenPipeError: [WinError 109] The pipe has been ended
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 312, in _recv_bytes
+    nread, err = ov.GetOverlappedResult(True)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+BrokenPipeError: [WinError 109] The pipe has been ended
+Traceback (most recent call last):
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 312, in _recv_bytes
+    nread, err = ov.GetOverlappedResult(True)
+Traceback (most recent call last):
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 626, in _worker_shared_memory
+    command, data = pipe.recv()
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 626, in _worker_shared_memory
+    command, data = pipe.recv()
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 685, in _worker_shared_memory
+    pipe.send((None, False))
+BrokenPipeError: [WinError 109] The pipe has been ended
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 250, in recv
+    buf = self._recv_bytes()
+
+During handling of the above exception, another exception occurred:
+
+
+During handling of the above exception, another exception occurred:
+
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 312, in _recv_bytes
+    nread, err = ov.GetOverlappedResult(True)
+Traceback (most recent call last):
+BrokenPipeError: [WinError 109] The pipe has been ended
+Traceback (most recent call last):
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+
+During handling of the above exception, another exception occurred:
+
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    raise EOFError
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 626, in _worker_shared_memory
+    command, data = pipe.recv()
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    raise EOFError
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 626, in _worker_shared_memory
+    command, data = pipe.recv()
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 280, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+Traceback (most recent call last):
+EOFError
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 626, in _worker_shared_memory
+    command, data = pipe.recv()
+
+During handling of the above exception, another exception occurred:
+
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 250, in recv
+    buf = self._recv_bytes()
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    raise EOFError
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    raise EOFError
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 626, in _worker_shared_memory
+    command, data = pipe.recv()
+EOFError
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 250, in recv
+    buf = self._recv_bytes()
+Traceback (most recent call last):
+BrokenPipeError: [WinError 232] The pipe is being closed
+EOFError
+EOFError
+
+During handling of the above exception, another exception occurred:
+
+
+During handling of the above exception, another exception occurred:
+
+
+During handling of the above exception, another exception occurred:
+
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 250, in recv
+    buf = self._recv_bytes()
+Traceback (most recent call last):
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    raise EOFError
+Traceback (most recent call last):
+EOFError
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 321, in _recv_bytes
+    raise EOFError
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+EOFError
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+
+During handling of the above exception, another exception occurred:
+
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 685, in _worker_shared_memory
+    pipe.send((None, False))
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 280, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+Traceback (most recent call last):
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+Traceback (most recent call last):
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 685, in _worker_shared_memory
+    pipe.send((None, False))
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 280, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 685, in _worker_shared_memory
+    pipe.send((None, False))
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 314, in _bootstrap
+    self.run()
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+BrokenPipeError: [WinError 232] The pipe is being closed
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 685, in _worker_shared_memory
+    pipe.send((None, False))
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 280, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+BrokenPipeError: [WinError 232] The pipe is being closed
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 685, in _worker_shared_memory
+    pipe.send((None, False))
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "D:\GoodProjects\Pokemon-RL\.venv\lib\site-packages\gymnasium\vector\async_vector_env.py", line 685, in _worker_shared_memory
+    pipe.send((None, False))
+BrokenPipeError: [WinError 232] The pipe is being closed
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 280, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 206, in send
+    self._send_bytes(_ForkingPickler.dumps(obj))
+BrokenPipeError: [WinError 232] The pipe is being closed
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 280, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+  File "C:\Users\prans\AppData\Local\Programs\Python\Python310\lib\multiprocessing\connection.py", line 280, in _send_bytes
+    ov, err = _winapi.WriteFile(self._handle, buf, overlapped=True)
+BrokenPipeError: [WinError 232] The pipe is being closed
+BrokenPipeError: [WinError 232] The pipe is being closed

@@ -1,0 +1,47 @@
+# Curriculum run: NO Go-Explore. Instead, multi-start from a fixed set of hand-picked
+# save-states along the Pallet -> Brock path (extracted from the exp006 archive):
+#   Pallet (fresh, party 1) -> Viridian -> Route 2 -> Forest gates -> ~30 Forest positions
+#   (a dense ladder so the maze is learnable) -> Forest North Gate -> Pewter.
+# A FRESH network learns: navigate each leg while battling/training a team, heal at the
+# Pewter Center (so a whiteout doesn't warp it back), then beat Brock with a strong party.
+# Reward = progress (already encodes the whole curriculum: new-map, Forest-clear, Center
+# heal, gym, badge, level-ups, catches, trainer-combat).
+exp_name: "exp007_curriculum"
+reward_fn: "progress"
+
+# --- env ---
+frame_skip: 24
+screen_size: [72, 80]
+stack_frames: 4
+max_steps: 10240          # short lives -> more reset cycles -> more practice per leg
+
+# --- parallelism / rollout ---
+n_envs: 64                # override at launch with --n-envs after the throughput benchmark
+rollout_steps: 128
+total_steps: 50000000     # long curriculum run; stop anytime (Ctrl+C), resume with --resume
+
+# --- Curriculum multi-start (Go-Explore OFF) ---
+go_explore: false
+start_states: "roms/curriculum/*.state"   # all the extracted path states (folder glob)
+
+# --- PPO ---
+lr: 2.5e-4
+gamma: 0.99
+gae_lambda: 0.95
+clip_eps: 0.2
+vf_coef: 0.5
+ent_coef: 0.003          # LOWERED 0.01->0.003: we warm-start a policy that can already play,
+                         # so we want it to keep its confidence + refine, not re-randomize.
+                         # (0.01's entropy bonus was pushing entropy UP toward random.)
+max_grad_norm: 0.5
+n_epochs: 4
+batch_size: 512
+anneal_lr: true
+target_kl: 0.02
+
+# --- checkpointing / infra ---
+checkpoint_every: 100
+async_envs: true
+wandb: false
+seed: 0
+log_every: 5

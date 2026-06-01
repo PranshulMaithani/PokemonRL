@@ -1,0 +1,47 @@
+# Post-gate phase: start = Pallet Town AFTER the parcel is delivered (gate open,
+# 5 Poke Balls in bag). The fetch-quest is skipped (RL couldn't crack it vs dense
+# combat — see exp005), but the NAVIGATION challenge is kept: the agent must learn
+# Pallet -> Route 1 -> Viridian -> (open gate) -> Route 2 -> Forest -> Pewter -> Brock.
+# Reward = progress (map exploration + dense combat + event flags). No quest
+# breadcrumbs needed. Watch `maps` push past Viridian, `party` rise (it has Balls
+# now!), `avglvl` climb, and eventually `badges` 0 -> 1 (Brock).
+exp_name: "exp006_postgate"
+reward_fn: "progress"
+
+# --- env ---
+frame_skip: 24
+screen_size: [72, 80]
+stack_frames: 4
+# max_steps: 40960          # fixed time per life (~4.5 game-hrs); fainting warps to Center, doesn't end it
+max_steps: 10240          # fixed time per life (~4.5 game-hrs); fainting warps to Center, doesn't end it
+
+# --- parallelism / rollout ---
+n_envs: 32                # heavy oversubscription for max throughput. KEEP SAME on --resume.
+rollout_steps: 128
+total_steps: 40000000     # 40M overnight run for beating Brock
+
+# Go-Explore ON (continuation): branch from archived frontier states so it can
+# practice the Forest->Pewter leg and keep a built-up team.
+go_explore: true
+go_explore_p: 0.8
+go_explore_cap: 600       # higher — position-based cells (intra-map) are more numerous
+
+# --- PPO ---
+lr: 2.5e-4
+gamma: 0.99
+gae_lambda: 0.95
+clip_eps: 0.2
+vf_coef: 0.5
+ent_coef: 0.01
+max_grad_norm: 0.5
+n_epochs: 4
+batch_size: 512
+anneal_lr: true
+target_kl: 0.02
+
+# --- checkpointing / infra ---
+checkpoint_every: 100
+async_envs: true
+wandb: false
+seed: 0
+log_every: 5            # print the dashboard + per-origin breakdown every ~20k steps

@@ -1,0 +1,24 @@
+# --- Emulator & RL env ---
+pyboy>=2.2,<3.0          # PyBoy 2.x API: pyboy.memory[addr], pyboy.screen.ndarray, window="null"
+gymnasium==0.29.1
+stable-baselines3==2.3.0  # Phase 1: validate the env before we hand-roll PPO
+
+# --- Deep learning ---
+# NOTE (Windows + CUDA): the default `pip install torch` is CPU-only on Windows.
+# For your RTX 3070, install the CUDA build FIRST, then `pip install -r requirements.txt`:
+#   pip install torch==2.2.0 torchvision==0.17.0 --index-url https://download.pytorch.org/whl/cu121
+torch==2.2.0
+torchvision==0.17.0
+
+# --- Numerics / vision / utils ---
+numpy==1.26.0
+opencv-python==4.9.0.80
+pillow>=10.0               # PyBoy screen image / screenshot / GIF support
+einops==0.7.0
+pyyaml==6.0.1
+
+# --- Experiment tracking & viz ---
+wandb==0.16.0
+matplotlib==3.8.0
+imageio==2.34.0          # replay GIFs
+tqdm==4.66.0

@@ -1,0 +1,43 @@
+# Go-Explore: same as exp006 (progress reward, persistent episodes) but the agent
+# ARCHIVES states it reaches and BRANCHES from them on reset (80% of the time)
+# instead of always starting from level-6 Pallet Town. Lets it practice the
+# frontier (Forest -> Pewter) directly and keep a built-up team/levels.
+# Watch `arch` (archive size growing) and whether `maps`/`badges` push past exp006.
+exp_name: "exp007_goexplore"
+reward_fn: "progress"
+
+# --- Go-Explore ---
+go_explore: true
+go_explore_p: 0.8         # P(start an episode from an archived frontier state vs base)
+go_explore_cap: 400       # max archived cells per env before evicting the weakest
+
+# --- env ---
+frame_skip: 24
+screen_size: [72, 80]
+stack_frames: 4
+max_steps: 40960
+
+# --- parallelism / rollout ---
+n_envs: 32
+rollout_steps: 128
+total_steps: 10000000
+
+# --- PPO ---
+lr: 2.5e-4
+gamma: 0.99
+gae_lambda: 0.95
+clip_eps: 0.2
+vf_coef: 0.5
+ent_coef: 0.01
+max_grad_norm: 0.5
+n_epochs: 4
+batch_size: 512
+anneal_lr: true
+target_kl: 0.02
+
+# --- checkpointing / infra ---
+checkpoint_every: 100
+async_envs: true
+wandb: false
+seed: 0
+log_every: 1
